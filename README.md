@@ -25,6 +25,12 @@ A cross-platform (**Android + Windows**) task manager and planner, built from sc
   <img src="assets/sync_badge.svg" alt="Live sync via Supabase Realtime" width="270">
 </p>
 
+## 📖 About
+
+**Time Boss** is an offline-first, cross-platform productivity powerhouse inspired by TickTick. It combines task management, calendar scheduling, time blocking, goal tracking, and Pomodoro focus sessions into a single cohesive app for Windows and Android. 
+
+Designed for speed and reliability, Time Boss uses **Drift (SQLite)** for lightning-fast local persistence and **Supabase Realtime** for instant cross-device synchronization. Whether you're capturing thoughts on the go with natural language quick-add, planning your week with drag-and-drop calendar rescheduling, or building long-term habits with milestone goals and productivity stats, Time Boss keeps everything in sync without missing a beat.
+
 ## ✨ How quick-add feels
 
 Type a natural sentence — the NLP engine extracts the date, time, list, tags, and priority, then files the task for you:
