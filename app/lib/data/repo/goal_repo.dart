@@ -91,10 +91,9 @@ class GoalRepo extends SyncedRepo {
         'updated_at': now.toIso8601String(),
       },
     );
-    final row = await db
-        .select(db.goals)
-        .where((t) => t.id.equals(id))
-        .getSingleOrNull();
+    final q = db.select(db.goals)..where((t) => t.id.equals(id));
+    final rows = await q.get();
+    final row = rows.isNotEmpty ? rows.first : null;
     if (row == null) throw StateError('goal $id not found');
     return GoalModel.fromDb(row);
   }
@@ -107,10 +106,10 @@ class GoalRepo extends SyncedRepo {
 
   Future<void> applyRemote(Map<String, dynamic> row) async {
     final now = DateTime.parse(row['updated_at'] as String).toUtc();
-    final existing = await db
-        .select(db.goals)
-        .where((t) => t.id.equals(row['id'] as String))
-        .getSingleOrNull();
+    final q = db.select(db.goals)
+      ..where((t) => t.id.equals(row['id'] as String));
+    final existingRows = await q.get();
+    final existing = existingRows.isNotEmpty ? existingRows.first : null;
     if (existing == null) {
       await _writeRemote(row, now);
       return;

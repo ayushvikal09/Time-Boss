@@ -41,9 +41,9 @@ class TickTickApp extends ConsumerWidget {
         themeMode: ThemeMode.system,
         initialRoute: '/',
         routes: {
-          '/': (context) => const HomeScreen(),
-          '/pomodoro': (context) => const PomodoroTimerScreen(),
-          '/stats': (context) => const StatsDashboardScreen(),
+          '/': (context) => HomeScreen(),
+          '/pomodoro': (context) => PomodoroTimerScreen(),
+          '/stats': (context) => StatsDashboardScreen(),
         },
       ),
     );
@@ -51,40 +51,40 @@ class TickTickApp extends ConsumerWidget {
 }
 
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('TickTick')),
-      body: const Center(
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               'Pomodoro + Stats Feature',
-              style: TextStyle(fontSize: 24),
+              style: const TextStyle(fontSize: 24),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Text(
               'Focus timer and productivity analytics are now available.',
               style: TextStyle(fontSize: 16, color: Colors.grey),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.pushNamed(context, '/pomodoro');
               },
-              icon: Icon(Icons.timer),
+              icon: const Icon(Icons.timer),
               label: const Text('Start Pomodoro Timer'),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.pushNamed(context, '/stats');
               },
-              icon: Icon(Icons.bar_chart),
+              icon: const Icon(Icons.bar_chart),
               label: const Text('View Stats Dashboard'),
             ),
           ],
