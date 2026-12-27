@@ -23,19 +23,41 @@ class TickTickApp extends StatelessWidget {
         useMaterial3: true,
       ),
       themeMode: ThemeMode.system,
-      home: const _PlaceholderScreen(),
+      home: const _CounterScreen(),
     );
   }
 }
 
-class _PlaceholderScreen extends StatelessWidget {
-  const _PlaceholderScreen();
+class _CounterScreen extends StatefulWidget {
+  const _CounterScreen();
+
+  @override
+  State<_CounterScreen> createState() => _CounterScreenState();
+}
+
+class _CounterScreenState extends State<_CounterScreen> {
+  int _counter = 0;
+
+  void _increment() => setState(() => _counter++);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('TickTick')),
-      body: const Center(child: Text('Spine build — screens next')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('$_counter'),
+            const SizedBox(height: 16),
+            const Text('Spine build — screens next'),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _increment,
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }

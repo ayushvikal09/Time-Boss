@@ -85,16 +85,23 @@ class RepeatRule {
     final out = <int>[];
     for (final raw in
         spec.split(RegExp(r'\s*,\s*|\s+and\s+|\s+')).where((s) => s.isNotEmpty)) {
-      final day = switch (raw.toLowerCase()) {
-        'sun' || 'sunday' => 0,
-        'mon' || 'monday' => 1,
-        'tue' || 'tues' || 'tuesday' => 2,
-        'wed' || 'wednesday' => 3,
-        'thu' || 'thurs' || 'thursday' => 4,
-        'fri' || 'friday' => 5,
-        'sat' || 'saturday' => 6,
-        _ => null,
-      };
+      int? day;
+      // Try numeric first (0=Sun..6=Sat per our convention)
+      final num = int.tryParse(raw);
+      if (num != null && num >= 0 && num <= 6) {
+        day = num;
+      } else {
+        day = switch (raw.toLowerCase()) {
+          'sun' || 'sunday' => 0,
+          'mon' || 'monday' => 1,
+          'tue' || 'tues' || 'tuesday' => 2,
+          'wed' || 'wednesday' => 3,
+          'thu' || 'thurs' || 'thursday' => 4,
+          'fri' || 'friday' => 5,
+          'sat' || 'saturday' => 6,
+          _ => null,
+        };
+      }
       if (day == null) return null;
       out.add(day);
     }

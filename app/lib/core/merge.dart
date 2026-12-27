@@ -17,7 +17,7 @@ Map<String, dynamic> lwwMerge(
 }) {
   final out = Map<String, dynamic>.from(local);
   final remoteWins =
-      localUpdatedAt.isBefore(remoteUpdatedAt) || remoteUpdatedAt.isAfter(localUpdatedAt);
+      !localUpdatedAt.isAfter(remoteUpdatedAt); // remote wins or ties
 
   for (final key in remote.keys) {
     if (local[key] == null) {

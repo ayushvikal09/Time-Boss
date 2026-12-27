@@ -50,9 +50,22 @@ const _weekdayNames = [
 
 int _weekdayIndex(String name) {
   final low = name.toLowerCase();
-  if (low.length < 3) return -1;
+  // Valid weekday tokens: abbreviations (sun, mon, ...) and full names
+  const validTokens = {
+    'sun': 0, 'sunday': 0,
+    'mon': 1, 'monday': 1,
+    'tue': 2, 'tues': 2, 'tuesday': 2,
+    'wed': 3, 'wednesday': 3,
+    'thu': 4, 'thurs': 4, 'thursday': 4,
+    'fri': 5, 'friday': 5,
+    'sat': 6, 'saturday': 6,
+  };
+  if (validTokens.containsKey(low)) return validTokens[low]!;
+  // Handle abbreviations: must be exactly 3 letters or followed by a non-letter
   for (var i = 0; i < _weekdayNames.length; i++) {
-    if (_weekdayNames[i] == low.substring(0, 3)) return i;
+    final prefix = _weekdayNames[i];
+    if (low.startsWith(prefix) && (low.length == 3 ||
+        !RegExp(r'[a-z]').hasMatch(low[3]))) return i;
   }
   return -1;
 }
@@ -203,19 +216,19 @@ ParsedTask parseTaskInput(String raw, {DateTime? now}) {
               RepeatRule(unit: RepeatUnit.weekdays, weekdays: days.toList())
                   .serialized;
         } else {
-          switch (tokens[j].toLowerCase()) {
-            case 'day':
-              r = 'daily';
-              j++;
-            case 'week' || 'weekly':
-              r = 'weekly';
-              j++;
-            case 'month' || 'monthly':
-              r = 'monthly';
-              j++;
-            case 'year' || 'yearly':
-              r = 'yearly';
-              j++;
+          final tj = tokens[j].toLowerCase();
+          if (tj == 'day') {
+            r = 'daily';
+            j++;
+          } else if (tj == 'week' || tj == 'weekly') {
+            r = 'weekly';
+            j++;
+          } else if (tj == 'month' || tj == 'monthly') {
+            r = 'monthly';
+            j++;
+          } else if (tj == 'year' || tj == 'yearly') {
+            r = 'yearly';
+            j++;
           }
         }
       }

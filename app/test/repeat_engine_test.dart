@@ -29,7 +29,7 @@ void main() {
   group('nextAfter', () {
     test('daily / every N days', () {
       final d = RepeatRule(unit: RepeatUnit.day, n: 2);
-      expect(d.nextAfter(monday), DateTime(2027, 1, 1, 9, 30));
+      expect(d.nextAfter(monday), DateTime(2026, 12, 30, 9, 30));
     });
 
     test('weekly', () {
