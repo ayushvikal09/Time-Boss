@@ -1,4 +1,4 @@
-# TickTick v2 (Time-Boss)
+Time Boss
 
 A cross-platform (Android + Windows) task manager and planner, built from scratch in Flutter with a Supabase backend for real-time sync.
 
