@@ -1,0 +1,36 @@
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+
+# --- Flutter / Dart (when commands run from repo root) ---
+.dart_tool/
+.flutter-plugins-dependencies
+.pub/
+build/
+**/doc/api/
+app.*.symbols
+app.*.map.json
+
+# --- IDE / local config ---
+.idea/
+*.iml
+*.ipr
+*.iws
+# keep .vscode/settings.json (tracked): ignore only new local files
+.vscode/*
+!.vscode/settings.json
+
+# --- Secrets: never commit keys or tokens ---
+.env
+.env.*
+!.env.example
+*.key
+
+# --- Supabase local tooling ---
+.supabase/
+
+# --- Claude Code local state (blueprint stays tracked) ---
+.claude/*
+!.claude/FINAL_BLUEPRINT.md
