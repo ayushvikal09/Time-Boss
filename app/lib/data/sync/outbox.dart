@@ -9,8 +9,8 @@ typedef SyncSender = Future<void> Function(
 
 /// Queues local writes for cloud push. The sync engine debounces and
 /// drains this; realtime rows from other devices bypass it.
-class Outbox {
-  Outbox(this._db, SyncSender sender) : _send = sender;
+class SyncOutbox {
+  SyncOutbox(this._db, SyncSender sender) : _send = sender;
 
   final AppDb _db;
   final SyncSender _send;
@@ -29,7 +29,7 @@ class Outbox {
       payload: Value(jsonEncode(payload)),
       createdAt: Value(DateTime.now().toUtc()),
     );
-    return _db.insert(_db.outbox, row);
+    return _db.into(_db.outbox).insert(row);
   }
 
   Future<List<OutboxData>> peek(int limit) async {
@@ -40,10 +40,11 @@ class Outbox {
   }
 
   Future<int> pendingCount() =>
-      _db.select(_db.outbox).count().getSingle();
+      _db.select(_db.outbox).get().then((rows) => rows.length);
 
-  Future<void> remove(int rowId) =>
-      _db.delete(_db.outbox).where((t) => t.rowId.equals(rowId)).commit();
+  Future<void> remove(int rowId) async {
+    await (_db.delete(_db.outbox)..where((t) => t.rowId.equals(rowId))).go();
+  }
 
   /// Sends one row through [sender] and removes it on success.
   /// Throws [SyncSendError] on failure so the caller can bump attempts.
@@ -62,7 +63,7 @@ class Outbox {
 /// (e.g. network down) or the queue is empty; a failed send stops the
 /// pass and leaves the row queued for retry.
 Future<int> drainOutbox({
-  required Outbox outbox,
+  required SyncOutbox outbox,
   int maxItems = 25,
   required bool Function() shouldStop,
 }) async {
@@ -94,7 +95,7 @@ class SyncSendError implements Exception {
 }
 
 /// Drops outbox rows that failed too many times.
-Future<int> dropStale(Outbox outbox, {int maxRetries = 5}) async {
+Future<int> dropStale(SyncOutbox outbox, {int maxRetries = 5}) async {
   final stale = await outbox.peek(1000);
   var dropped = 0;
   for (final row in stale) {

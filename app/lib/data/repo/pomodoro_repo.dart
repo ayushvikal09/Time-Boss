@@ -16,7 +16,7 @@ class PomodoroRepo extends SyncedRepo {
     required DateTime startedAt,
     int duration = 1500,
     bool completed = false,
-    String id,
+    required String id,
   }) async {
     await db.into(db.pomodoroSessions).insert(PomodoroSessionsCompanion(
       id: Value(id),
@@ -69,12 +69,9 @@ class PomodoroRepo extends SyncedRepo {
     final start = DateTime(day.year, day.month, day.day).toUtc();
     final end = start.add(const Duration(days: 1));
     final q = db.select(db.pomodoroSessions)
-      ..where((t) =>
-          t.userId.equals(userId) &
-          t.completed.isTrue() &
-          t.startedAt.isBetween(start, end) &
-          (taskId == null ? t.userId.equals(userId) : t.taskId.equals(taskId)));
-    final rows = await q.get();
+      ..where((t) => t.userId.equals(userId) & t.completed.equals(true) & t.startedAt.isBetweenValues(start, end));
+    final query = taskId == null ? q : q..where((t) => t.taskId.equals(taskId!));
+    final rows = await query.get();
     return rows.map((r) => r.duration).fold<int>(0, (a, b) => a + b);
   }
 

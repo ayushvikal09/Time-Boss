@@ -8,7 +8,7 @@ abstract class SyncedRepo {
   SyncedRepo(this.db, this.outbox, this.userId);
 
   final AppDb db;
-  final Outbox outbox;
+  final SyncOutbox outbox;
   final String userId;
 
   String get entity; // supabase table name

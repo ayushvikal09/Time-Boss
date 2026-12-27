@@ -109,7 +109,7 @@ class ListRepo extends SyncedRepo {
   }
 
   Future<void> delete(String id) async {
-    await (db.delete(db.taskLists)..where((t) => t.id.equals(id))).commit();
+    await (db.delete(db.taskLists)..where((t) => t.id.equals(id))).go();
     await outbox.enqueue(
         entity: entity, entityId: id, operation: 'delete', payload: const {});
   }

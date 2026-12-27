@@ -45,13 +45,12 @@ class TaskRepo extends SyncedRepo {
   }
 
   Future<List<TaskModel>> withDueOn(DateTime day) async {
+    final start = DateTime(day.year, day.month, day.day);
+    final end = DateTime(day.year, day.month, day.day, 23, 59, 59);
     final q = db.select(db.tasks)
       ..where((t) =>
           t.userId.equals(userId) &
-          t.due.isBetween(
-            DateTime(day.year, day.month, day.day),
-            DateTime(day.year, day.month, day.day, 23, 59, 59),
-          ));
+          t.due.isBetweenValues(start.toUtc(), end.toUtc()));
     return (await q.get()).map(TaskModel.fromDb).toList();
   }
 
@@ -69,7 +68,7 @@ class TaskRepo extends SyncedRepo {
     List<String> tags = const [],
     String? repeatRule,
     int position = 0,
-    String id,
+    required String id,
   }) async {
     final now = nowUtc;
     final row = TasksCompanion(
@@ -204,8 +203,8 @@ class TaskRepo extends SyncedRepo {
     return update(model, completed: true);
   }
 
-  Future<void> delete(String id) async {
-    await (db.delete(db.tasks)..where((t) => t.id.equals(id))).commit();
+  Future<void> delete({required String id}) async {
+    await (db.delete(db.tasks)..where((t) => t.id.equals(id))).go();
     await outbox.enqueue(
         entity: entity,
         entityId: id,

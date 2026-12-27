@@ -26,7 +26,7 @@ class GoalRepo extends SyncedRepo {
       double target = 1,
       String? unit,
       String? due,
-      String id,
+      required String id,
       List<Map<String, dynamic>> milestones = const []}) async {
     final now = nowUtc;
     await db.into(db.goals).insert(GoalsCompanion(
@@ -100,7 +100,7 @@ class GoalRepo extends SyncedRepo {
   }
 
   Future<void> delete(String id) async {
-    await (db.delete(db.goals)..where((t) => t.id.equals(id))).commit();
+    await (db.delete(db.goals)..where((t) => t.id.equals(id))).go();
     await outbox.enqueue(
         entity: entity, entityId: id, operation: 'delete', payload: const {});
   }

@@ -13,7 +13,7 @@ part 'app_db.g.dart';
 @DriftDatabase(
   tables: [
     Profiles,
-    Lists,
+    TaskLists,
     Tasks,
     Goals,
     PomodoroSessions,
@@ -34,9 +34,9 @@ Future<AppDb> openAppDb() async {
   if (Platform.isWindows || Platform.isLinux) {
     sqfliteFfiInit();
     final dir = await getApplicationDocumentsDirectory();
-    return AppDb(NativeDatabase(file: File(p.join(dir.path, 'ticktick.db'))));
+    return AppDb(NativeDatabase(File(p.join(dir.path, 'ticktick.db'))));
   }
-  return AppDb(NativeDatabase(location: 'ticktick.db'));
+  return AppDb(NativeDatabase(File('ticktick.db')));
 }
 
 /// In-memory database for tests.

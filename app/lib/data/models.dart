@@ -5,7 +5,6 @@ library;
 import 'dart:convert';
 
 import 'db/app_db.dart';
-import 'db/tables.g.dart';
 
 class TaskModel {
   TaskModel({
@@ -63,7 +62,7 @@ class TaskModel {
         'updated_at': updatedAt.toUtc().toIso8601String(),
       };
 
-  static TaskModel fromDb(TasksData row) => TaskModel(
+  static TaskModel fromDb(Task row) => TaskModel(
         id: row.id,
         userId: row.userId,
         listId: row.listId,
@@ -115,7 +114,7 @@ class ListModel {
         'updated_at': updatedAt.toUtc().toIso8601String(),
       };
 
-  static ListModel fromDb(TaskListsData row) => ListModel(
+  static ListModel fromDb(TaskList row) => ListModel(
         id: row.id,
         userId: row.userId,
         name: row.name,
@@ -165,7 +164,7 @@ class GoalModel {
         'updated_at': updatedAt.toUtc().toIso8601String(),
       };
 
-  static GoalModel fromDb(GoalsData row) => GoalModel(
+  static GoalModel fromDb(Goal row) => GoalModel(
         id: row.id,
         userId: row.userId,
         title: row.title,
@@ -205,7 +204,7 @@ class PomodoroSessionModel {
         'completed': completed,
       };
 
-  static PomodoroSessionModel fromDb(PomodoroSessionsData row) =>
+  static PomodoroSessionModel fromDb(PomodoroSession row) =>
       PomodoroSessionModel(
         id: row.id,
         userId: row.userId,
